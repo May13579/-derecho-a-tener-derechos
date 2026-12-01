@@ -14,7 +14,7 @@ def show():
     project_root = current_dir.parent
     assets_dir = project_root / "assets"
 
-    test_img_b64 = cargar_imagen_base64(assets_dir / "test.jpeg")
+    test_img_b64 = cargar_imagen_base64(assets_dir / "portada.png")
     home_img_b64 = cargar_imagen_base64(assets_dir / "home.png")
 
     # 2. CSS para estilizar y centrar el botón rosa (#FA9ACE)
