@@ -452,6 +452,7 @@ ESTILOS = """
 def _iniciar_estado():
     st.session_state.setdefault("quiz_q", 0)
     st.session_state.setdefault("quiz_respuestas", {})
+    st.session_state.setdefault("quiz_feedback", {})
     st.session_state.setdefault("quiz_terminado", False)
     st.session_state.setdefault("quiz_faltan", [])
 
@@ -466,6 +467,13 @@ def _ir(delta):
 
 def _elegir(pregunta, opcion):
     st.session_state.quiz_respuestas[pregunta] = opcion
+    correcta = PREGUNTAS[pregunta]["correcta"]
+    if opcion == correcta:
+        st.session_state.quiz_feedback[pregunta] = "¡Muy bien, sigue así!"
+    else:
+        st.session_state.quiz_feedback[pregunta] = random.choice(
+            ["¡Intenta de nuevo!", "¡No te rindas!"]
+        )
     st.session_state.quiz_faltan = []
 
 
@@ -481,6 +489,7 @@ def _enviar():
 def _reiniciar():
     st.session_state.quiz_q = 0
     st.session_state.quiz_respuestas = {}
+    st.session_state.quiz_feedback = {}
     st.session_state.quiz_terminado = False
     st.session_state.quiz_faltan = []
 
@@ -571,6 +580,15 @@ def _mostrar_pregunta(imagen_dir):
         )
 
     with st.container(key="quiz_root"):
+        # Progreso del cuestionario: se actualiza al avanzar de pregunta.
+        progreso = (q + 1) / TOTAL
+        st.markdown(
+            f'<div style="font-family: Space Mono, monospace; font-weight: 700; '
+            f'margin: 0 0 6px 0;">Progreso: {q + 1} de {TOTAL}</div>',
+            unsafe_allow_html=True,
+        )
+        st.progress(progreso)
+
         # Encabezado con flechas
         with st.container(key="quiz_header"):
             col_atras, col_titulo, col_adelante = st.columns([1, 6, 1])
@@ -611,6 +629,15 @@ def _mostrar_pregunta(imagen_dir):
         with st.container(key="quiz_opciones"):
             for j, texto in enumerate(pregunta["opciones"]):
                 st.button(texto, key=f"quiz_opt_{j}", on_click=_elegir, args=(q, j))
+
+        # Feedback inmediato después de seleccionar una respuesta.
+        feedback = st.session_state.quiz_feedback.get(q)
+        if feedback:
+            es_correcta = st.session_state.quiz_respuestas.get(q) == pregunta["correcta"]
+            if es_correcta:
+                st.success(feedback)
+            else:
+                st.warning(feedback)
 
         # Aviso si intentan enviar con preguntas sin responder
         faltan = st.session_state.quiz_faltan
