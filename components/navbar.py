@@ -225,7 +225,6 @@ def render_navbar():
                         ("Actividad", "actividad"),
                         ("CPI", "cpi"),
                         ("EA", "ea"),
-                        ("Config", "configuracion"),
                     ]
 
                     for label, page in items:
