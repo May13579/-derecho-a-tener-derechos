@@ -3,6 +3,7 @@ import streamlit.components.v1 as components
 from pathlib import Path
 import base64
 import html
+import unicodedata
 
 # Diccionario con el color pastel, URL limpia de YouTube y ruta del PDF
 CONTENIDO_DERECHOS = {
@@ -90,10 +91,36 @@ CONTENIDO_DERECHOS = {
     }
 }
 
+def _normalizar_nombre_derecho(nombre):
+    """Normaliza el texto para evitar fallos por espacios, mayúsculas o tildes."""
+    texto = unicodedata.normalize("NFD", str(nombre).strip().casefold())
+    return "".join(caracter for caracter in texto if unicodedata.category(caracter) != "Mn")
+
+
+def _obtener_derecho_seleccionado():
+    # La selección puede venir con diferencias de espacios, mayúsculas o tildes.
+    seleccionado = st.session_state.get("selected_derecho", "Derecho a tener derechos")
+    clave_normalizada = _normalizar_nombre_derecho(seleccionado)
+
+    for nombre, contenido in CONTENIDO_DERECHOS.items():
+        if _normalizar_nombre_derecho(nombre) == clave_normalizada:
+            return nombre, contenido
+
+    # No mostrar el primer derecho si la selección no coincide: eso ocultaría el error.
+    return None, None
+
+
 def show():
-    # Recuperar el derecho elegido (por defecto: "Derecho a tener derechos")
-    derecho_actual = st.session_state.get("selected_derecho", "Derecho a tener derechos")
-    info = CONTENIDO_DERECHOS.get(derecho_actual, CONTENIDO_DERECHOS["Derecho a tener derechos"])
+    # Obtener siempre el contenido asociado al derecho realmente seleccionado.
+    derecho_actual, info = _obtener_derecho_seleccionado()
+
+    if info is None:
+        st.error(
+            "No se encontró la información del derecho seleccionado. "
+            "Verifica que el menú guarde el nombre exacto del derecho."
+        )
+        return
+
     color_circulo = info["color"]
 
     # Localizar el archivo PDF en assets/PDF/
