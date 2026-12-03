@@ -583,7 +583,7 @@ def _mostrar_pregunta(imagen_dir):
         # Progreso del cuestionario: se actualiza al avanzar de pregunta.
         progreso = (q + 1) / TOTAL
         st.markdown(
-            f'<div style="font-family: Space Mono, monospace; font-weight: 700; '
+            f'<div style="font-family: Space Mono, monospace; font-weight: 700; color: #050505; '
             f'margin: 0 0 6px 0;">Progreso: {q + 1} de {TOTAL}</div>',
             unsafe_allow_html=True,
         )
