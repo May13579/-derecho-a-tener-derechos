@@ -147,13 +147,13 @@ def show():
 
     # 2. Listado exacto de los 7 derechos
     lista_derechos = [
-        "Derecho a tener derechos",
-        "Derecho a la educación",
-        "Derecho al acceso a la información",
-        "Derecho a la participación política",
-        "Derecho al acceso a la justicia",
-        "Derecho al trabajo",
-        "Derecho a la dignidad"
+        "Tener derechos",
+        "Educación",
+        "Acceso a la información",
+        "Participación política",
+        "Acceso a la justicia",
+        "Trabajo",
+        "Dignidad"
     ]
 
     # 3. Renderizado de cada botón con su key individual
