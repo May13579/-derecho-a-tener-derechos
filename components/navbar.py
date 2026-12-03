@@ -31,9 +31,28 @@ def render_navbar():
         except Exception:
             pass
 
+    # Páginas del menú y su color (los colores de los primeros 5 derechos, en orden)
+    items = [
+        ("Home", "home"),
+        ("Derechos", "seleccion"),
+        ("Actividad", "actividad"),
+        ("CPI", "cpi"),
+        ("EA", "ea"),
+    ]
+    colores_menu = ["#B05858", "#A2D38E", "#FBE987", "#CE6A6B", "#C7F3EC"]
+
+    css_items = ""
+    for (_, page_key), color in zip(items, colores_menu):
+        css_items += f"        .st-key-nav_{page_key} button {{ background-color: {color} !important; }}\n"
+        if page_key == current:
+            # La página actual lleva un anillo blanco
+            css_items += f"        .st-key-nav_{page_key} button {{ box-shadow: 0 0 0 3px #ffffff !important; }}\n"
+
     # 2. CSS completo y ordenado
     st.html("""
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
         /* Oculta la barra superior por defecto */
         header[data-testid="stHeader"] {
             display: none;
@@ -155,6 +174,64 @@ def render_navbar():
             background-color: #111111 !important;
         }
 
+        /* ---------- Menú desplegable: fondo negro y píldoras de colores ---------- */
+        div[data-baseweb="popover"]:has(div[data-testid="stPopoverBody"]),
+        div[data-baseweb="popover"]:has(div[data-testid="stPopoverBody"]) > div {
+            background-color: #000000 !important;
+            border-radius: 16px !important;
+        }
+
+        /* El ancho del menú se ajusta a la palabra más larga */
+        div[data-testid="stPopoverBody"] {
+            background-color: #000000 !important;
+            border: 1px solid #222222 !important;
+            border-radius: 16px !important;
+            padding: 12px !important;
+            width: max-content !important;
+            min-width: 0 !important;
+            max-width: calc(100vw - 24px) !important;
+        }
+
+        div[data-testid="stPopoverBody"] div[data-testid="stVerticalBlock"] {
+            gap: 10px !important;
+        }
+
+        div[data-testid="stPopoverBody"] div[data-testid="stElementContainer"],
+        div[data-testid="stPopoverBody"] div[data-testid="stButton"] {
+            width: 100% !important;
+        }
+
+        /* Casillas en forma de píldora */
+        div[data-testid="stPopoverBody"] button {
+            width: 100% !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            padding: 0 22px !important;
+            border: none !important;
+            border-radius: 999px !important;
+            color: #050505 !important;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+            transition: filter 0.15s ease, transform 0.15s ease;
+        }
+
+        div[data-testid="stPopoverBody"] button:hover {
+            filter: brightness(0.93);
+            transform: translateY(-1px);
+        }
+
+        div[data-testid="stPopoverBody"] button p {
+            font-family: 'Space Mono', 'Courier New', monospace !important;
+            font-size: 1.05rem !important;
+            font-weight: 700 !important;
+            color: #050505 !important;
+            margin: 0 !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+        }
+
+        /* Color de cada casilla (se genera según la lista de páginas) */
+/*__COLORES_MENU__*/
+
         /* Empuja el contenido principal hacia abajo */
         .block-container {
             padding-top: 80px !important;
@@ -179,6 +256,16 @@ def render_navbar():
                 font-size: 0.9rem !important;
             }
 
+            div[data-testid="stPopoverBody"] button {
+                height: 40px !important;
+                min-height: 40px !important;
+                padding: 0 18px !important;
+            }
+
+            div[data-testid="stPopoverBody"] button p {
+                font-size: 0.95rem !important;
+            }
+
             .block-container {
                 padding-top: 68px !important;
                 padding-left: 1rem !important;
@@ -186,7 +273,7 @@ def render_navbar():
             }
         }
     </style>
-    """)
+    """.replace("/*__COLORES_MENU__*/", css_items))
 
     # 3. Estructura del Navbar
     with st.container(key="mi_navbar"):
@@ -219,14 +306,6 @@ def render_navbar():
 
             with col_menu:
                 with st.popover("☰"):
-                    items = [
-                        ("Home", "home"),
-                        ("Derechos", "seleccion"),
-                        ("Actividad", "actividad"),
-                        ("CPI", "cpi"),
-                        ("EA", "ea"),
-                    ]
-
                     for label, page in items:
                         is_active = st.session_state.get("current_page") == page
                         btn_type = "primary" if is_active else "secondary"
