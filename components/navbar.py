@@ -33,7 +33,7 @@ def render_navbar():
 
     # Páginas del menú y su color (los colores de los primeros 5 derechos, en orden)
     items = [
-        ("Home", "home"),
+        ("Inicio", "home"),
         ("Derechos", "seleccion"),
         ("Actividad", "actividad"),
         ("CPI", "cpi"),
