@@ -193,6 +193,14 @@ ESTILOS = """
         filter: brightness(0.95);
     }
 
+    /* Flecha de avanzar deshabilitada mientras la pregunta no esté contestada */
+    .st-key-quiz_next button:disabled,
+    .st-key-quiz_enviar button:disabled {
+        opacity: 0.35 !important;
+        cursor: not-allowed !important;
+        filter: none !important;
+    }
+
     /* ---------- Imagen ---------- */
     .st-key-quiz_root div[data-testid="stImage"] {
         max-width: 340px !important;
@@ -355,9 +363,18 @@ ESTILOS = """
         margin-bottom: 18px;
     }
 
+    /* Centra el botón "Volver" sin importar cómo Streamlit acomode su contenedor */
     .st-key-quiz_volver {
-        display: flex;
-        justify-content: center;
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: center !important;
+    }
+
+    .st-key-quiz_volver div[data-testid="stButton"] {
+        width: auto !important;
+        display: flex !important;
+        justify-content: center !important;
     }
 
     .st-key-quiz_volver button {
@@ -440,6 +457,9 @@ def _iniciar_estado():
 
 
 def _ir(delta):
+    # Para avanzar, la pregunta actual tiene que estar contestada
+    if delta > 0 and st.session_state.quiz_q not in st.session_state.quiz_respuestas:
+        return
     st.session_state.quiz_q += delta
     st.session_state.quiz_faltan = []
 
@@ -561,9 +581,15 @@ def _mostrar_pregunta(imagen_dir):
                 st.html('<div class="quiz-titulo">¿Conoces tus derechos?</div>')
             with col_adelante:
                 if q < TOTAL - 1:
-                    st.button("›", key="quiz_next", on_click=_ir, args=(1,))
+                    st.button(
+                        "›", key="quiz_next", on_click=_ir, args=(1,),
+                        disabled=seleccion is None,
+                    )
                 else:
-                    st.button("›", key="quiz_enviar", on_click=_enviar)
+                    st.button(
+                        "›", key="quiz_enviar", on_click=_enviar,
+                        disabled=seleccion is None,
+                    )
 
         # Imagen de la pregunta
         imagen_path = imagen_dir / f"{q + 1}.png"
