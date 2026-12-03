@@ -200,6 +200,8 @@ def show():
             font-weight: 700;
             line-height: 1.5;
             color: #050505;
+            text-align: justify;
+            text-justify: inter-word;
         }}
 
         /* Espacio entre párrafos (una línea en blanco, como en el texto original) */
