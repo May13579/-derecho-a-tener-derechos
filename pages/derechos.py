@@ -7,7 +7,7 @@ import unicodedata
 
 # Diccionario con el color pastel, URL limpia de YouTube y ruta del PDF
 CONTENIDO_DERECHOS = {
-    "Derecho a tener derechos": {
+    "Tener derechos": {
         "color": "#B05858",  # Terracota / Rojo apagado
         "video_url": "https://www.youtube.com/watch?v=rMizWVmnEZA",
         "pdf_file": "Derecho.pdf",
@@ -17,7 +17,7 @@ CONTENIDO_DERECHOS = {
             'El derecho a tener derechos es el primer derecho, porque permite a todos los individuos, sin excepción, reclamar y exigir que sus derechos sean protegidos.'
         ]
     },
-    "Derecho a la educación": {
+    "Educación": {
         "color": "#A2D38E",  # Verde pastel
         "video_url": "https://www.youtube.com/watch?v=fMN7G4piQV0",
         "pdf_file": "Educacion.pdf",
@@ -29,7 +29,7 @@ CONTENIDO_DERECHOS = {
             'Es decir, que atienda todos los aspectos de la personalidad humana y que fortalezca el respeto por los derechos humanos.'
         ]
     },
-    "Derecho al acceso a la información": {
+    "Acceso a la información": {
         "color": "#FBE987",  # Amarillo pastel
         "video_url": "https://www.youtube.com/watch?v=1ZD-S44Y36E",
         "pdf_file": "Informacion.pdf",
@@ -41,7 +41,7 @@ CONTENIDO_DERECHOS = {
             'Cuando hablamos de acceso a la información hablamos de que nuestros gobernantes tienen la obligación de administrar el País con transparencia.'
         ]
     },
-    "Derecho a la participación política": {
+    "Participación política": {
         "color": "#CE6A6B",  # Coral / Salmón
         "video_url": "https://www.youtube.com/watch?v=KL3BpPgW2FY",
         "pdf_file": "Opinion-Politica.pdf",
@@ -54,7 +54,7 @@ CONTENIDO_DERECHOS = {
             'Para que la participación política sea verdadera, las propuestas de los distintos grupos deben considerarse y estudiarse con seriedad.'
         ]
     },
-    "Derecho al acceso a la justicia": {
+    "Acceso a la justicia": {
         "color": "#C7F3EC",  # Menta / Cian claro
         "video_url": "https://www.youtube.com/watch?v=YurWptHGE5M",
         "pdf_file": "Acceso-Justicia.pdf",
@@ -65,7 +65,7 @@ CONTENIDO_DERECHOS = {
             'Sin el acceso a la justicia, otros derechos como el derecho al trabajo, a la educación o al acceso a la información no pueden disfrutarse plenamente ya que, sin esta garantía, las personas no podrían exigir los remedios y protecciones que les corresponden.'
         ]
     },
-    "Derecho al trabajo": {
+    "Trabajo": {
         "color": "#82B2BD",  # Azul grisáceo
         "video_url": "https://www.youtube.com/watch?v=p4gJn6G36VM",
         "pdf_file": "Trabajo.pdf",
@@ -77,7 +77,7 @@ CONTENIDO_DERECHOS = {
             'Los patronos deben garantizar que las personas trabajen en ambientes libres de discriminación, seguros y adecuados.'
         ]
     },
-    "Derecho a la dignidad": {
+    "Dignidad": {
         "color": "#EBB5D6",  # Rosa pastel
         "video_url": "https://www.youtube.com/watch?v=yTGCsf9OpmA",
         "pdf_file": "Dignidad.pdf",
